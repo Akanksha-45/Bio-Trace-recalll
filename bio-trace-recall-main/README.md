@@ -21,7 +21,7 @@ A biotechnology-grade traceability registry for food safety recalls, built with 
 
 ### Authentication
 - Email + password sign-in / sign-up
-- Google OAuth via Lovable Cloud Auth
+- Google OAuth via Supabase Auth
 - Session persistence across page reloads
 
 ### Design System
@@ -46,7 +46,7 @@ A biotechnology-grade traceability registry for food safety recalls, built with 
 | Components | shadcn/ui (37 components) + Radix UI |
 | Animations | Framer Motion |
 | Data | Supabase (PostgreSQL + Realtime + RLS) |
-| Auth | Supabase Auth + Lovable Cloud Auth |
+| Auth | Supabase Auth (Email + Google OAuth) |
 | Icons | Lucide React |
 | Fonts | IBM Plex Sans + IBM Plex Mono |
 
