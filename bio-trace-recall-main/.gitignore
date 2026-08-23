@@ -11,9 +11,11 @@ node_modules
 dist
 dist-ssr
 .output
-.vinxi
+.vercel
+vinxi
 .tanstack/**
 .nitro
+server*.log
 *.local
 
 # Wrangler / Cloudflare
