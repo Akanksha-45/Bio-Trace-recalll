@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   AlertTriangle, ShieldAlert, Info, Search, Filter, Zap, Activity,
   ArrowRight, MapPin, FlaskConical, Scan, Radio, Shield, Database,
+  Microscope, Beaker, TestTube, Dna, Syringe, Bug,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -91,21 +92,29 @@ const FEATURES = [
     icon: Scan,
     title: "Real-time Tracking",
     desc: "Recall notices stream live via Supabase Realtime — no refresh needed.",
+    color: "from-lab/10 to-lab/5",
+    IconBg: Activity,
   },
   {
     icon: Shield,
     title: "Hazard Classification",
     desc: "FDA-grade Class I / II / III severity with batch code indexing.",
+    color: "from-class-i/10 to-class-ii/5",
+    IconBg: ShieldAlert,
   },
   {
     icon: Database,
     title: "Batch Traceability",
     desc: "Trace affected lots by distribution area, company, and hazard type.",
+    color: "from-class-iii/10 to-lab/5",
+    IconBg: FlaskConical,
   },
   {
     icon: Radio,
     title: "Live Registry Feed",
     desc: "Public feed with instant updates as regulators issue new notices.",
+    color: "from-class-ii/10 to-class-iii/5",
+    IconBg: Microscope,
   },
 ];
 
@@ -333,6 +342,51 @@ function RegistryPage() {
             </motion.div>
           </div>
           <div className="p-8 lg:p-10 bg-muted/30 relative overflow-hidden">
+            {/* Background lab illustration */}
+            <div className="absolute inset-0 opacity-[0.04]">
+              <svg viewBox="0 0 400 400" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* DNA Helix */}
+                <path d="M120 40 C140 80, 100 120, 120 160 C140 200, 100 240, 120 280 C140 320, 100 360, 120 400" stroke="currentColor" strokeWidth="2" fill="none"/>
+                <path d="M160 40 C140 80, 180 120, 160 160 C140 200, 180 240, 160 280 C140 320, 180 360, 160 400" stroke="currentColor" strokeWidth="2" fill="none"/>
+                <line x1="125" y1="60" x2="155" y2="60" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="115" y1="100" x2="165" y2="100" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="125" y1="140" x2="155" y2="140" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="115" y1="180" x2="165" y2="180" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="125" y1="220" x2="155" y2="220" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="115" y1="260" x2="165" y2="260" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="125" y1="300" x2="155" y2="300" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="115" y1="340" x2="165" y2="340" stroke="currentColor" strokeWidth="1.5"/>
+                {/* Flask */}
+                <path d="M300 100 L300 160 L270 220 L330 220 L300 160" stroke="currentColor" strokeWidth="2" fill="none"/>
+                <ellipse cx="300" cy="230" rx="35" ry="15" stroke="currentColor" strokeWidth="2" fill="none"/>
+                <line x1="285" y1="100" x2="315" y2="100" stroke="currentColor" strokeWidth="2"/>
+                {/* Bubbles in flask */}
+                <circle cx="290" cy="210" r="4" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <circle cx="305" cy="205" r="3" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <circle cx="310" cy="215" r="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                {/* Molecule */}
+                <circle cx="350" cy="60" r="8" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <circle cx="370" cy="45" r="6" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <circle cx="340" cy="40" r="5" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <line x1="355" y1="55" x2="365" y2="48" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="346" y1="55" x2="343" y2="44" stroke="currentColor" strokeWidth="1.5"/>
+                {/* Hexagonal pattern (molecular structure) */}
+                <path d="M50 320 L65 310 L80 320 L80 340 L65 350 L50 340 Z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <path d="M80 320 L95 310 L110 320 L110 340 L95 350 L80 340 Z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <path d="M65 300 L80 290 L95 300" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                {/* Warning triangle */}
+                <path d="M340 280 L360 310 L320 310 Z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                <line x1="340" y1="290" x2="340" y2="300" stroke="currentColor" strokeWidth="1.5"/>
+                <circle cx="340" cy="305" r="1.5" fill="currentColor"/>
+                {/* Dots pattern */}
+                <circle cx="40" cy="80" r="2" fill="currentColor"/>
+                <circle cx="60" cy="60" r="1.5" fill="currentColor"/>
+                <circle cx="30" cy="140" r="2" fill="currentColor"/>
+                <circle cx="50" cy="180" r="1.5" fill="currentColor"/>
+                <circle cx="20" cy="240" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+
             <motion.div
               animate={{ y: [-5, 5, -5], rotate: [0, 3, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -349,9 +403,17 @@ function RegistryPage() {
             >
               Severity classification
             </motion.p>
-            <ul className="mt-4 space-y-4 relative z-10">
+            <ul className="mt-4 space-y-3 relative z-10">
               {(["class_i", "class_ii", "class_iii"] as const).map((k, i) => {
                 const m = SEVERITY_META[k];
+                const icons = [ShieldAlert, AlertTriangle, Info];
+                const Icon = icons[i];
+                const barWidths = ["100%", "70%", "40%"];
+                const barColors = [
+                  "from-class-i to-class-i/60",
+                  "from-class-ii to-class-ii/60",
+                  "from-class-iii to-class-iii/60",
+                ];
                 return (
                   <motion.li
                     key={k}
@@ -359,10 +421,10 @@ function RegistryPage() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.5 + i * 0.12, duration: 0.5 }}
                     whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                    className="flex gap-3 p-2 -m-2 rounded-md cursor-default group/item"
+                    className="flex gap-3 p-3 -m-3 rounded-md cursor-default group/item hover:bg-muted/30 transition-colors"
                   >
                     <span
-                      className={`mt-0.5 flex h-6 w-16 items-center justify-center rounded-sm text-[10px] font-semibold tracking-wider transition-shadow duration-300 group-hover/item:shadow-lg ${m.className}`}
+                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-sm transition-all duration-300 group-hover/item:scale-110 ${m.className}`}
                       style={{ boxShadow: "none" }}
                       onMouseEnter={(e) => {
                         (e.currentTarget as HTMLElement).style.boxShadow = m.glow;
@@ -371,11 +433,24 @@ function RegistryPage() {
                         (e.currentTarget as HTMLElement).style.boxShadow = "none";
                       }}
                     >
-                      {m.label.toUpperCase()}
+                      <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </span>
-                    <span className="text-xs leading-relaxed text-muted-foreground">
-                      {m.blurb}
-                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-semibold tracking-wider">{m.label.toUpperCase()}</span>
+                      </div>
+                      <span className="text-[11px] leading-relaxed text-muted-foreground block mt-0.5">
+                        {m.blurb}
+                      </span>
+                      <div className="mt-1.5 h-1 rounded-full bg-muted/50 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: barWidths[i] }}
+                          transition={{ delay: 0.8 + i * 0.15, duration: 0.8, ease: "easeOut" }}
+                          className={`h-full rounded-full bg-gradient-to-r ${barColors[i]}`}
+                        />
+                      </div>
+                    </div>
                   </motion.li>
                 );
               })}
@@ -394,12 +469,22 @@ function RegistryPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 + i * 0.1, duration: 0.5 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.25 } }}
               className="glass-card rounded-lg p-5 border border-border relative overflow-hidden group scan-card"
             >
-              <f.icon className="h-5 w-5 text-lab mb-3 transition-transform duration-300 group-hover:scale-110" />
-              <h3 className="text-sm font-semibold tracking-tight">{f.title}</h3>
-              <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{f.desc}</p>
+              {/* Background icon */}
+              <div className={`absolute -top-4 -right-4 bg-gradient-to-br ${f.color} rounded-full p-6 opacity-60 transition-all duration-500 group-hover:scale-125 group-hover:opacity-80`}>
+                <f.IconBg className="h-10 w-10 text-foreground/10" strokeWidth={1} />
+              </div>
+              {/* Scan line */}
+              <div className="scan-line" aria-hidden="true" />
+              <div className="relative z-10">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-sm bg-lab/10 border border-lab/20 transition-all duration-300 group-hover:bg-lab/20 group-hover:border-lab/40 group-hover:shadow-lg group-hover:shadow-lab/10">
+                  <f.icon className="h-4.5 w-4.5 text-lab transition-transform duration-300 group-hover:scale-110" />
+                </div>
+                <h3 className="text-sm font-semibold tracking-tight">{f.title}</h3>
+                <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{f.desc}</p>
+              </div>
             </motion.div>
           ))}
         </section>

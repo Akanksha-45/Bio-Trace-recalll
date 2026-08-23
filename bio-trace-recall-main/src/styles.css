@@ -187,10 +187,19 @@
 .three-d-bg {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
-  perspective: 1200px;
-  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.three-d-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+  opacity: 0.06;
+  filter: grayscale(40%) blur(1px);
+  animation: bg-drift 30s ease-in-out infinite alternate;
 }
 
 .three-d-bg::before {
