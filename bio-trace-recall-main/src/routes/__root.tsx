@@ -25,8 +25,10 @@ export const useTheme = () => useContext(ThemeContext);
 
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
-  const stored = localStorage.getItem("biotrace-theme") as Theme | null;
+  const stored = document.documentElement.getAttribute("data-theme") as Theme | null;
   if (stored) return stored;
+  const ls = localStorage.getItem("biotrace-theme") as Theme | null;
+  if (ls) return ls;
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
@@ -135,9 +137,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const themeScript = `
+    (function() {
+      try {
+        var t = localStorage.getItem('biotrace-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })()
+  `;
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body>
@@ -312,7 +325,7 @@ function RootComponent() {
     const t = getInitialTheme();
     setTheme(t);
     document.documentElement.classList.toggle("dark", t === "dark");
-    setMounted(true);
+    requestAnimationFrame(() => setMounted(true));
   }, []);
 
   const toggleTheme = () => {

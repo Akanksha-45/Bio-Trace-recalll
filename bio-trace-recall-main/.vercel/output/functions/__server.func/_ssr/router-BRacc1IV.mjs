@@ -8,7 +8,7 @@ import { _ as useRouter, c as HeadContent, d as Outlet, f as lazyRouteComponent,
 import { n as motion, r as AnimatePresence } from "../_libs/framer-motion+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-dbPvWD0M.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BRacc1IV.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-tiweSX2I.css";
@@ -31,8 +31,10 @@ var ThemeContext = (0, import_react.createContext)({
 var useTheme = () => (0, import_react.useContext)(ThemeContext);
 function getInitialTheme() {
 	if (typeof window === "undefined") return "light";
-	const stored = localStorage.getItem("biotrace-theme");
+	const stored = document.documentElement.getAttribute("data-theme");
 	if (stored) return stored;
+	const ls = localStorage.getItem("biotrace-theme");
+	if (ls) return ls;
 	return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 function NotFoundComponent() {
@@ -177,7 +179,17 @@ var Route$4 = createRootRouteWithContext()({
 function RootShell({ children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
 		lang: "en",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})] })]
+		suppressHydrationWarning: true,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("head", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("script", { dangerouslySetInnerHTML: { __html: `
+    (function() {
+      try {
+        var t = localStorage.getItem('biotrace-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })()
+  ` } }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})] })]
 	});
 }
 function ThreeDBackground() {
@@ -375,7 +387,7 @@ function RootComponent() {
 		const t = getInitialTheme();
 		setTheme(t);
 		document.documentElement.classList.toggle("dark", t === "dark");
-		setMounted(true);
+		requestAnimationFrame(() => setMounted(true));
 	}, []);
 	const toggleTheme = () => {
 		setTheme((prev) => {

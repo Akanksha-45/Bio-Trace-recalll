@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-BW3qA0SD.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DEkqmr2B.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "C:/Users/HP/Downloads/bio-trace-extracted/bio-trace-recall-main/src/routes/__root.tsx",
@@ -7,46 +7,46 @@ var tsrStartManifest = () => ({ routes: {
 			"/_authenticated",
 			"/auth"
 		],
-		preloads: ["/assets/index-Bz5b4cA7.js", "/assets/jsx-runtime-BKllkxft.js"],
+		preloads: ["/assets/index-6Kp53t7X.js", "/assets/jsx-runtime-BKllkxft.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-Bz5b4cA7.js"
+			src: "/assets/index-6Kp53t7X.js"
 		} }]
 	},
 	"/": {
 		filePath: "C:/Users/HP/Downloads/bio-trace-extracted/bio-trace-recall-main/src/routes/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/routes-7Kk-lHDR.js",
-			"/assets/arrow-right-OgEGKdVb.js",
-			"/assets/select-Dgq-C5dq.js",
-			"/assets/dist-CAtgbXkw.js"
+			"/assets/routes-owsfme3t.js",
+			"/assets/arrow-right-CNtisOTf.js",
+			"/assets/select-vFwXd0xb.js",
+			"/assets/dist-BWc8rZnq.js"
 		]
 	},
 	"/_authenticated": {
 		filePath: "C:/Users/HP/Downloads/bio-trace-extracted/bio-trace-recall-main/src/routes/_authenticated/route.tsx",
 		children: ["/_authenticated/admin"],
-		preloads: ["/assets/route-BWKO3n9y.js"]
+		preloads: ["/assets/route-DIfS03iw.js"]
 	},
 	"/auth": {
 		filePath: "C:/Users/HP/Downloads/bio-trace-extracted/bio-trace-recall-main/src/routes/auth.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/auth-DMh-2Xeb.js",
-			"/assets/arrow-right-OgEGKdVb.js",
-			"/assets/dist-CAtgbXkw.js",
-			"/assets/label-CLlY2tSp.js"
+			"/assets/auth-CfRV7U9z.js",
+			"/assets/arrow-right-CNtisOTf.js",
+			"/assets/dist-BWc8rZnq.js",
+			"/assets/label-BTn0JoUF.js"
 		]
 	},
 	"/_authenticated/admin": {
 		filePath: "C:/Users/HP/Downloads/bio-trace-extracted/bio-trace-recall-main/src/routes/_authenticated/admin.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/admin-Cn30Epkl.js",
-			"/assets/select-Dgq-C5dq.js",
-			"/assets/dist-CAtgbXkw.js",
-			"/assets/label-CLlY2tSp.js"
+			"/assets/admin-DGmkCCNK.js",
+			"/assets/select-vFwXd0xb.js",
+			"/assets/dist-BWc8rZnq.js",
+			"/assets/label-BTn0JoUF.js"
 		]
 	}
 } });
